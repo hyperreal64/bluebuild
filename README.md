@@ -1,34 +1,44 @@
-# bluebuild-bazzite &nbsp; [![bluebuild build badge](https://github.com/hyperreal64/bluebuild-bazzite/actions/workflows/build.yml/badge.svg)](https://github.com/hyperreal64/bluebuild-bazzite/actions/workflows/build.yml)
+# bluebuild
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
+![My Bluebuild desktop](./screenshot.png)
 
-After setup, it is recommended you update this README to describe your custom image.
+- Custom images built on:
+  - `ghcr.io/ublue-os/bazzite-dx-nvidia-gnome:stable`
+  - `ghcr.io/ublue-os/bluefin-dx:stable`
+- [Bazzite Developer eXperience](https://dev.bazzite.gg/)
+- [Bluefin Developer Mode](https://docs.projectbluefin.io/bluefin-dx/)
+- atop
+- distrobox-assemble templates for Fedora, Ubuntu, and Void Linux, with opinionated `additional_packages`
+- incus
+- prometheus-node-exporter
 
-## Installation
+The `ghcr.io/hyperreal64/bluebuild-bazzite:latest` image is for use on my gaming/workstation machine, while the `ghcr.io/hyperreal64/bluebuild-bluefin:latest` is for my laptop.
 
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+This is a work-in-progress: I'll be adding, removing, breaking, and fixing various things as I go along.
 
-To rebase an existing atomic Fedora installation to the latest build:
+## Rebase from a Bazzite or Bluefin Classic installation
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  bootc switch ghcr.io/hyperreal64/bluebuild-bazzite:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/hyperreal64/bluebuild-bazzite:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
+```bash
+# Bazzite
+sudo bootc switch ghcr.io/hyperreal64/bluebuild-bazzite:latest
 
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+# Bluefin
+sudo bootc switch ghcr.io/hyperreal64/bluebuild-bluefin:latest
+```
+
+Reboot.
+
+Then rebase to the signed image.
+
+```bash
+# Bazzite
+sudo bootc switch --enforce-contaner-sigpolicy ghcr.io/hyperreal64/bluebuild-bazzite:latest
+
+# Bluefin
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/hyperreal64/bluebuild-bluefin:latest
+```
+
+Reboot again to complete the installation.
 
 ## ISO
 

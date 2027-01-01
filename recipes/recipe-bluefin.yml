@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# image will be published to ghcr.io/<user>/<name>
+name: bluebuild-bluefin
+# description will be included in the image's metadata
+description: hyperreal's custom Bluefin build.
+# the base image to build on top of (FROM) and the version tag to use
+base-image: ghcr.io/ublue-os/bluefin-dx
+image-version: stable # You can pin to a specific version of Fedora as well
+# module configuration, executed in order
+# you can include multiple instances of the same module
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+  - type: dnf
+    install:
+      packages:
+        - atop
+        - gnome-tweaks
+        - prometheus-node-exporter
+    remove:
+      packages:
+        # example: removing firefox (in favor of the flatpak)
+        # "firefox" is the main package, "firefox-langpacks" is a dependency
+        - firefox
+        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+  - type: brew
+    nofile-limits: true
+    brew-analytics: false
+  - type: gnome-extensions
+    install:
+      - Copyous
+      - Dash to Panel
+      - Quake Anything
+      - Tailscale QS
+      - WeatherPanel
+  - type: default-flatpaks
+    configurations:
+      - notify: true # Send notification after install/uninstall is finished (true/false)
+        scope: system
+        # If no repo information is specified, Flathub will be used by default
+        install: # system flatpaks we want all users to have and not remove
+          - app.drey.Dialect
+          - app.rufin.rufin
+          - be.alexandervanhee.gradia
+          - com.calibre_ebook.calibre
+          - com.github.finefindus.eyedropper
+          - com.github.tchx84.Flatseal
+          - com.jeffser.Pigment
+          - com.jetbrains.PyCharm-Community
+          - com.ktechpit.omnidict
+          - com.mattjakeman.ExtensionManager
+          - com.ranfdev.DistroShelf
+          - com.usebottles.bottles
+          - com.vysp3r.ProtonPlus
+          - dev.eltonarodrigues.panapidas
+          - fi.skyjake.Lagrange
+          - io.github.OrangeDrangon.android-messages-desktop
+          - io.github.Qalculate
+          - io.github.benjamimgois.goverlay
+          - io.github.diegoivan.pdf_metadata_editor
+          - io.github.flattool.Ignition
+          - io.github.flattool.Warehouse
+          - io.github.hernantz.timezones
+          - io.github.martchus.syncthingtray
+          - io.github.prateekmedia.appimagepool
+          - io.podman_desktop.PodmanDesktop
+          - it.mijorus.gearlever
+          - it.mijorus.smile
+          - me.iepure.devtoolbox
+          - org.fedoraproject.MediaWriter
+          - org.gnome.Calculator
+          - org.gnome.Calendar
+          - org.gnome.Characters
+          - org.gnome.Contacts
+          - org.gnome.Firmware
+          - org.gnome.Logs
+          - org.gnome.Loupe
+          - org.gnome.NautilusPreviewer
+          - org.gnome.Papers
+          - org.gnome.Showtime
+          - org.gnome.TextEditor
+          - org.gnome.Weather
+          - org.gnome.baobab
+          - org.gnome.clocks
+          - org.gnome.font-viewer
+          - org.kiwix.desktop
+          - org.mozilla.firefox
+          - org.signal.Signal
+          - org.zealdocs.Zeal
+          - page.tesk.Refine
+  - type: gschema-overrides
+    include:
+      - zz1-bluefin.gschema.override
+  - type: systemd
+    system:
+      enabled:
+        - atop.service
+        - atopacct.service
+        - atop-rotate.timer
+        - docker.socket
+        - podman.socket
+        - prometheus-node-exporter.service
+      disabled:
+        - cups.service
+        - cups.socket
+        - cups.path
+  - type: signing # this sets up the proper policy & signing files for signed images to work fully
