@@ -71,7 +71,7 @@ city='[{"label":"Chicago","region":"Illinois","postcode":null,"country":"United 
 enabled=false
 
 [org.gnome.tweaks]
-show-extension-notice=false
+show-extensions-notice=false
 
 [org.gtk.gtk4.settings.file-chooser]
 show-hidden=false
