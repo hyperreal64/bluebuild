@@ -34,7 +34,7 @@ Then rebase to the signed image.
 
 ```bash
 # Bazzite
-sudo bootc switch --enforce-contaner-sigpolicy ghcr.io/hyperreal64/bluebuild-bazzite:latest
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/hyperreal64/bluebuild-bazzite:latest
 
 # Bluefin
 sudo bootc switch --enforce-container-sigpolicy ghcr.io/hyperreal64/bluebuild-bluefin:latest
