@@ -32,11 +32,11 @@ modules:
     brew-analytics: false
   - type: gnome-extensions
     install:
-      - Copyous
-      - Dash to Panel
-      - Quake Anything
-      - Tailscale QS
-      - WeatherPanel
+      - 8834 # Copyous
+      - 1160 # Dash to Panel
+      - 10596 # Quake Anything
+      - 9193 # Tailscale QS
+      - 9819 # WeatherPanel
   - type: default-flatpaks
     configurations:
       - notify: true # Send notification after install/uninstall is finished (true/false)
