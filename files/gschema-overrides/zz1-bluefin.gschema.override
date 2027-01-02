@@ -15,7 +15,7 @@ disable-camera=true
 lock-enabled=false
 
 [org.gnome.nautilus.preferences]
-default-folder-view='list-view'
+default-folder-viewer='list-view'
 migrated-gtk-settings=true
 
 [org.gnome.portal.filechooser.org.gnome.Settings]
