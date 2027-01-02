@@ -1,5 +1,7 @@
 # bluebuild
 
+[![bluebuild](https://github.com/hyperreal64/bluebuild/actions/workflows/build.yml/badge.svg)](https://github.com/hyperreal64/bluebuild/actions/workflows/build.yml)
+
 ![My Bluebuild desktop](./screenshot.png)
 
 - Custom images built on:
